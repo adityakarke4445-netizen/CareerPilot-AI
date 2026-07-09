@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.env
+
+# Database
+*.db
+
+# Uploaded resumes
+uploads/
+
+# Generated reports
+CareerPilot_Report.pdf
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
