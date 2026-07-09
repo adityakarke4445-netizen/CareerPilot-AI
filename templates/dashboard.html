@@ -1,0 +1,559 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-center dashboard-title mb-5">
+    AI Career Assistant Dashboard
+</h1>
+<div class="text-end mb-4">
+
+    <a href="/download_report" class="btn btn-success">
+
+        📄 Download Report
+
+    </a>
+
+</div>
+
+<!-- Top Cards -->
+<div class="row">
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card dashboard-card p-4 text-center">
+
+            <h4 class="mb-4">ATS Score</h4>
+
+            <div class="progress mx-auto mb-3" style="height:22px; width:90%;">
+
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar"
+                    style="width: {{ ats_score }}%;">
+
+                    {{ ats_score }}%
+
+                </div>
+
+            </div>
+
+            {% if ats_score >= 80 %}
+
+            <span class="badge bg-success fs-6">
+
+                Excellent Match
+
+            </span>
+
+            {% elif ats_score >= 60 %}
+
+            <span class="badge bg-primary fs-6">
+
+                Good Match
+
+            </span>
+
+            {% elif ats_score >= 40 %}
+
+            <span class="badge bg-warning text-dark fs-6">
+
+                Average Match
+
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-danger fs-6">
+
+                Needs Improvement
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card dashboard-card p-4 text-center">
+
+            <h4 class="mb-3">Resume Rating</h4>
+
+            <h1 class="text-warning">
+
+                {{ resume_rating }}
+
+            </h1>
+
+            <br>
+
+            {% if ats_score >= 80 %}
+
+            <span class="badge bg-success fs-6">
+                Excellent Resume
+            </span>
+
+            {% elif ats_score >= 60 %}
+
+            <span class="badge bg-primary fs-6">
+                Good Resume
+            </span>
+
+            {% elif ats_score >= 40 %}
+
+            <span class="badge bg-warning text-dark fs-6">
+                Average Resume
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-danger fs-6">
+                Needs Improvement
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card dashboard-card p-4 text-center">
+
+            <h4>💻 Skills Found</h4>
+
+            <h1 class="text-primary">
+                {{ skills_found }}
+            </h1>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card dashboard-card p-4 text-center">
+
+            <h4>❌ Missing Skills</h4>
+
+            <h1 class="text-danger">
+                {{ missing_count }}
+            </h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bottom Cards -->
+
+<div class="row">
+
+    <!-- Missing Skills -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h4 class="text-danger">❌ Missing Skills</h4>
+
+                <hr>
+
+                <div class="mt-3">
+
+                    {% for skill in missing_skills %}
+
+                    <span class="badge bg-danger m-1 p-2">
+
+                        {{ skill }}
+
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Suggestions -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h4 class="text-primary">💡 AI Suggestions</h4>
+
+                <hr>
+
+                <div class="mt-3">
+
+                    {% for suggestion in suggestions %}
+
+                    <div class="alert alert-success py-2">
+
+                        ✅ {{ suggestion }}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Job Roles -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h4 class="text-success">💼 Recommended Job Roles</h4>
+
+                <hr>
+
+                <div class="row">
+
+                    {% for role in recommended_roles %}
+
+                    <div class="col-md-12 mb-2">
+
+                        <div class="card border-success">
+
+                            <div class="card-body text-center">
+
+                                💼 <strong>{{ role }}</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Company Match -->
+
+<div class="row mt-4">
+
+    <div class="col-12">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h3 class="text-primary">
+                    🏢 Top Matching Companies
+                </h3>
+
+                <hr>
+
+                {% for company in recommended_companies %}
+
+                <div class="card mb-3 border-0 shadow-sm">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between">
+
+                            <h5>🏢 {{ company.company }}</h5>
+
+                            <strong>{{ company.match }}%</strong>
+
+                        </div>
+
+                        <div class="progress mt-2" style="height:12px;">
+
+                            <div class="progress-bar bg-success" role="progressbar"
+                                style="width: {{ company.match }}%;">
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-2">
+
+                            {% if company.match >= 80 %}
+
+                            <span class="badge bg-success">
+                                Excellent Match
+                            </span>
+
+                            {% elif company.match >= 60 %}
+
+                            <span class="badge bg-primary">
+                                Good Match
+                            </span>
+
+                            {% elif company.match >= 40 %}
+
+                            <span class="badge bg-warning text-dark">
+                                Average Match
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+                                Low Match
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Interview Questions -->
+
+<div class="row mt-4">
+
+    <div class="col-12">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h3 class="text-success">
+                    🎤 AI Interview Questions
+                </h3>
+
+                <hr>
+
+                <ol class="list-group list-group-numbered">
+
+                    {% for question in interview_questions %}
+
+                    <li class="list-group-item">
+
+                        {{ question }}
+
+                    </li>
+
+                    {% endfor %}
+
+                </ol>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Resume Summary -->
+
+<div class="row mt-4">
+
+    <div class="col-12">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h3 class="text-primary">
+                    📄 Resume Summary
+                </h3>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <p><strong>👤 Name:</strong></p>
+
+                        <div class="alert alert-primary">
+                            👤 {{ resume_details.name }}
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p><strong>📧 Email:</strong></p>
+
+                        <div class="alert alert-success">
+                            📧 {{ resume_details.email }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-6">
+
+                        <p><strong>📱 Phone:</strong></p>
+
+                        <div class="alert alert-warning">
+                            📱 {{ resume_details.phone }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5>🎓 Education</h5>
+
+                <ul>
+
+                    {% for edu in resume_details.education %}
+
+                    <li>{{ edu }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+                <hr>
+
+                <h5>🛠 Skills</h5>
+
+                <div>
+
+                    {% for skill in resume_details.skills %}
+
+                    <span class="badge bg-primary m-1 p-2">
+
+                        {{ skill }}
+
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <hr>
+
+                <h5>📂 Projects</h5>
+
+                <ul>
+
+                    {% for project in resume_details.projects %}
+
+                    <li>{{ project }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row mt-4">
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h4>📊 Skills Analysis</h4>
+
+                <canvas id="skillsChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card section-card">
+
+            <div class="card-body">
+
+                <h4>📈 ATS Score</h4>
+
+                <canvas id="atsChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const skillsFound = Number("{{ skills_found }}");
+        const missingSkills = Number("{{ missing_count }}");
+        const atsScore = Number("{{ ats_score }}");
+
+        new Chart(document.getElementById("skillsChart"), {
+            type: "doughnut",
+            data: {
+                labels: ["Skills Found", "Missing Skills"],
+                datasets: [{
+                    data: [skillsFound, missingSkills],
+                    backgroundColor: ["#0d6efd", "#dc3545"]
+                }]
+            }
+        });
+
+        new Chart(document.getElementById("atsChart"), {
+            type: "bar",
+            data: {
+                labels: ["ATS Score"],
+                datasets: [{
+                    label: "ATS Score",
+                    data: [atsScore],
+                    backgroundColor: "#198754"
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+    });
+</script>
+{% endblock %}

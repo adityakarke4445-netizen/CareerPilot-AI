@@ -1,0 +1,23 @@
+{
+    "Python": 10,
+    "Flask": 9,
+    "FastAPI": 9,
+    "Java": 8,
+    "SQL": 8,
+    "Machine Learning": 10,
+    "HTML": 5,
+    "CSS": 5,
+    "JavaScript": 7,
+    "Bootstrap": 6,
+    "Git": 7,
+    "GitHub": 6,
+    "Docker": 8,
+    "AWS": 9,
+    "REST API": 8,
+    "SQLite": 6,
+    "MySQL": 7,
+    "TensorFlow": 10,
+    "NumPy": 8,
+    "Pandas": 8,
+    "scikit-learn": 9
+}

@@ -1,0 +1,31 @@
+body {
+    background: #eef5ff;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+}
+
+h1,
+h2 {
+    font-weight: bold;
+}
+
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+ul li {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+textarea {
+    resize: none;
+}

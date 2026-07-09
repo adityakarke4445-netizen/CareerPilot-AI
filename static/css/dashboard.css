@@ -1,0 +1,198 @@
+body {
+
+    background: #eef3f9;
+
+    font-family: 'Segoe UI', sans-serif;
+
+}
+
+.dashboard-title {
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.dashboard-card {
+
+    border: none;
+
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+
+}
+
+.dashboard-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.dashboard-number {
+
+    font-size: 38px;
+
+    font-weight: bold;
+
+}
+
+.section-card {
+
+    border: none;
+
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: #0d6efd;
+    color: white;
+    padding-top: 30px;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    padding-left: 35px;
+}
+
+.main-content {
+    margin-left: 270px;
+    padding: 30px;
+}
+
+.section-card h3,
+.section-card h4,
+.section-card h5 {
+    font-weight: bold;
+}
+
+.badge {
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.progress {
+    border-radius: 20px;
+}
+
+.alert {
+    border-radius: 15px;
+}
+
+/* ---------- Dashboard Card Animation ---------- */
+
+.dashboard-card,
+.section-card {
+
+    transition: all .3s ease;
+
+    border: none;
+
+    border-radius: 18px;
+
+}
+
+.dashboard-card:hover,
+.section-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .18);
+
+}
+
+/* ---------- Progress Bar ---------- */
+
+.progress {
+
+    height: 14px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.progress-bar {
+
+    transition: width 1.5s ease;
+
+}
+
+/* ---------- Badge ---------- */
+
+.badge {
+
+    padding: 8px 14px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+
+}
+
+/* ---------- Dashboard Title ---------- */
+
+.dashboard-title {
+
+    font-weight: 700;
+
+    margin-bottom: 40px;
+
+}
+
+/* ---------- Card Header ---------- */
+
+.card h3,
+.card h4,
+.card h5 {
+
+    font-weight: 600;
+
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar a {
+
+    transition: .3s;
+
+}
+
+.sidebar a:hover {
+
+    padding-left: 15px;
+
+    background: rgba(255, 255, 255, .15);
+
+}
+
+/* ---------- Alert ---------- */
+
+.alert {
+
+    border-radius: 12px;
+
+}
